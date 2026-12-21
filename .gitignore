@@ -1,0 +1,20 @@
+# local agents instructions
+AGENTS.md
+
+# env files
+.env*
+!.env.example
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# Finder metadata
+.DS_Store
+
+# Obsidian
+.obsidian/
+
+# agents skills
+.agents/
+.claude/skills/
+skills-lock.json
