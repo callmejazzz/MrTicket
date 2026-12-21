@@ -1,0 +1,32 @@
+name: Validar rama de origen
+run-name: Validación de la rama de origen develop
+
+on:
+    pull_request:
+        branches: [main]
+        types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+    main-origin-develop:
+        name: main-origin-develop
+        runs-on: ubuntu-latest
+        steps:
+            - name: Permitir solo develop o hotfix/*
+              env:
+                BRANCH_ORIGIN: ${{ github.head_ref }}
+                REPO_ORIGIN: ${{ github.event.pull_request.head.repo.full_name }}
+                REPO_DESTINATION : ${{ github.repository }}
+              run: |
+                if [[ "$REPO_ORIGIN" != "$REPO_DESTINATION" ]]; then
+                    echo "::error::No se aceptan PRs hacia main desde forks"
+                    exit 1
+                fi
+
+                if [[ "$BRANCH_ORIGIN" == "develop" || "$BRANCH_ORIGIN" == hotfix/* ]]; then
+                    echo "Rama de origen permitida: $BRANCH_ORIGIN"
+                else
+                    echo "::error::Solo se puede mezclar en main desde develop o hotfix/*. Origen: $BRANCH_ORIGIN"
+                    exit 1
+                fi
